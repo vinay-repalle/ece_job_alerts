@@ -1,0 +1,27 @@
+{
+  "_note": "TEMPLATE - fill later. No names/emails here (those go in .env / GitHub secrets).",
+  "id": "networking",
+  "title": "Networking",
+  "graduated": "2026-05",
+  "background": "ECE; IIITB (confirm: IIIT Bangalore?)",
+  "max_experience_years": 2,
+  "include_freshers": true,
+  "locations": ["Bangalore", "Hyderabad", "Chennai", "Pune"],
+  "remote_ok": true,
+  "target_titles": [
+    "Network Engineer",
+    "Network Support Engineer",
+    "NOC Engineer",
+    "Network Operations",
+    "Graduate Engineer Trainee",
+    "Technical Support Engineer (Networking)"
+  ],
+  "skills": [
+    "routing", "switching", "TCP/IP", "BGP", "OSPF", "VLAN", "CCNA", "SD-WAN",
+    "firewall", "Wireshark", "Linux", "Python", "network automation"
+  ],
+  "good_match_keywords": ["network engineer", "CCNA", "BGP", "OSPF", "routing and switching", "NOC"],
+  "avoid_keywords": ["sales", "BPO", "training fee", "registration fee"],
+  "company_lists": ["networking"],
+  "jsearch_queries": ["network engineer fresher Bangalore", "NOC engineer fresher"]
+}

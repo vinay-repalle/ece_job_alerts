@@ -1,0 +1,27 @@
+{
+  "_note": "TEMPLATE - fill later. No names/emails here (those go in .env / GitHub secrets).",
+  "id": "pd",
+  "title": "Physical Design (VLSI)",
+  "graduated": "2026-05",
+  "background": "ECE; paid industry training in physical design",
+  "max_experience_years": 2,
+  "include_freshers": true,
+  "locations": ["Bangalore", "Hyderabad", "Chennai", "Pune"],
+  "remote_ok": false,
+  "target_titles": [
+    "Physical Design Engineer",
+    "PD Engineer",
+    "VLSI Engineer",
+    "STA Engineer",
+    "Graduate Engineer Trainee",
+    "Design Engineer"
+  ],
+  "skills": [
+    "physical design", "floorplan", "placement", "CTS", "routing", "STA", "PnR",
+    "Innovus", "ICC2", "PrimeTime", "Tempus", "Calibre", "DRC", "LVS", "Verilog", "TCL", "RTL to GDSII"
+  ],
+  "good_match_keywords": ["physical design", "PnR", "STA", "floorplan", "CTS", "ICC2", "Innovus"],
+  "avoid_keywords": ["sales", "BPO", "training fee", "registration fee"],
+  "company_lists": ["semiconductor"],
+  "jsearch_queries": ["physical design engineer fresher", "VLSI physical design Bangalore"]
+}
