@@ -1,0 +1,165 @@
+name: Daily ECE job alerts
+
+on:
+  schedule:
+    - cron: "47 0 * * *"           # 00:47 UTC = 06:17 IST, every day (GitHub may start it late)
+  workflow_dispatch:               # "Run workflow" button on the Actions tab
+    inputs:
+      max_age_days:
+        description: "Look back this many days (3 = normal, 30 = refill the list)"
+        required: false
+        default: "3"
+      jsearch_limit:
+        description: "JSearch calls to use (empty = normal, 0 = none)"
+        required: false
+        default: ""
+      send_alerts:
+        description: "Send the Telegram message (and emails, if set up)"
+        type: boolean
+        default: false
+  push:                            # website / workflow edits → redeploy only (no job search, no message)
+    branches: [main]
+    paths: ["web/**", "!web/public/data/**", ".github/workflows/daily-jobs.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-jobs
+  cancel-in-progress: false
+
+jobs:
+  # fetch → build → deploy → notify. "alert" runs only if one of them fails.
+  # On a push, fetch still runs but skips its steps, so the jobs after it are never skipped.
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write              # commit web/public/data/jobs.json
+    steps:
+      - name: Website-only push — skip the job search
+        if: github.event_name == 'push'
+        run: echo "Website/workflow edit pushed — redeploying the site only (no job search, no alerts)."
+
+      - uses: actions/checkout@v5
+        if: github.event_name != 'push'
+
+      - uses: actions/setup-python@v6
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+        if: github.event_name != 'push'
+
+      - name: Fetch and filter jobs
+        if: github.event_name != 'push'
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          MAX_AGE_DAYS: ${{ inputs.max_age_days }}
+          JSEARCH_LIMIT: ${{ inputs.jsearch_limit }}
+        run: python scripts/fetch_jobs.py ${JSEARCH_LIMIT:+--jsearch-limit "$JSEARCH_LIMIT"}
+
+      - name: Save jobs.json to the repo
+        if: github.event_name != 'push'
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
+          git add web/public/data/jobs.json
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Jobs update $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M') IST"
+          git pull --rebase origin main
+          git push
+
+  build:
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main                # includes the jobs.json committed above
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build the React app
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [fetch, deploy]         # waits for the website, but is sent even if the website update failed
+    if: ${{ !cancelled() && needs.fetch.result == 'success' && (github.event_name == 'schedule' || inputs.send_alerts) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Send the Telegram message (and emails, if set up)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO_PD: ${{ secrets.EMAIL_TO_PD }}
+          EMAIL_TO_WIRELESS: ${{ secrets.EMAIL_TO_WIRELESS }}
+          EMAIL_BCC: ${{ secrets.EMAIL_BCC }}
+        run: python scripts/notify.py
+
+  alert:
+    needs: [fetch, build, deploy, notify]
+    if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Email a failure alert (to EMAIL_BCC only, if email is set up)
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_BCC: ${{ secrets.EMAIL_BCC }}
+          REASON: >-
+            ${{ needs.fetch.result == 'failure' && 'the job search failed'
+            || needs.notify.result == 'failure' && 'the daily message failed'
+            || 'the website update failed' }}
+        run: python scripts/notify.py --failure "$REASON"

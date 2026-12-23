@@ -1,27 +1,26 @@
 {
-  "_note": "TEMPLATE - fill later. No names/emails here (those go in .env / GitHub secrets).",
+  "_note": "No names, emails or phone numbers here (those go in .env / GitHub secrets).",
   "id": "pd",
-  "title": "Physical Design (VLSI)",
+  "label": "Physical Design",
+  "emoji": "🧩",
+  "order": 1,
   "graduated": "2026-05",
-  "background": "ECE; paid industry training in physical design",
-  "max_experience_years": 2,
-  "include_freshers": true,
+  "background": "B.Tech ECE 2026. Six months of ASIC physical design training: full RTL-to-GDSII flow on 14 nm and 28 nm blocks (synthesis, floorplan, power plan, placement, CTS, routing, parasitic extraction, STA and timing closure).",
   "locations": ["Bangalore", "Hyderabad", "Chennai", "Pune"],
   "remote_ok": false,
-  "target_titles": [
-    "Physical Design Engineer",
-    "PD Engineer",
-    "VLSI Engineer",
-    "STA Engineer",
-    "Graduate Engineer Trainee",
-    "Design Engineer"
-  ],
-  "skills": [
-    "physical design", "floorplan", "placement", "CTS", "routing", "STA", "PnR",
-    "Innovus", "ICC2", "PrimeTime", "Tempus", "Calibre", "DRC", "LVS", "Verilog", "TCL", "RTL to GDSII"
-  ],
-  "good_match_keywords": ["physical design", "PnR", "STA", "floorplan", "CTS", "ICC2", "Innovus"],
-  "avoid_keywords": ["sales", "BPO", "training fee", "registration fee"],
-  "company_lists": ["semiconductor"],
-  "jsearch_queries": ["physical design engineer fresher", "VLSI physical design Bangalore"]
+  "company_lists": ["semiconductor", "wireless"],
+
+  "main_title": "physic\\w* design|\\bpd engineer|\\bphysical (?:implementation|verification|synthesis)|place (?:and|&) route|\\bpnr\\b|\\bp&r\\b|\\bapr\\b|\\bsta\\b|static timing|timing (?:closure|engineer|analysis|signoff|sign-off)|floor ?plan|\\bcts\\b|clock tree|rtl[- ]?(?:to|2)[- ]?gds|back[- ]?end (?:design|asic|vlsi|physical)|(?:asic|vlsi|soc) back[- ]?end|(?:soc|asic|chip|block|design|silicon) implementation|implementation (?:design )?engineer.*(?:asic|soc|silicon|pnr)|synthesis (?:engineer|and)|sign[- ]?off (?:engineer|cad)",
+  "other_title": "\\bcad\\b|standard cell|\\bpdn\\b|low power|power engineer|signal (?:and power )?integrity|si/pi|\\bserdes\\b|(?<!software )applications? engineer|\\bdv engineer|mixed[- ]signal|apprentice|design methodology|\\bvlsi\\b|\\basic\\b|\\bsoc\\b|\\brtl\\b|\\bdft\\b|design for test|\\bfpga\\b|\\bcad (?:engineer|flow|develop)|\\beda\\b|layout|\\bverification\\b|\\bvalidation engineer|silicon|semiconductor|(?:digital|logic|ic|chip|circuit|memory|analog|mixed[- ]signal|standard cell|library|cpu|gpu|hardware) (?:design )?engineer|hardware (?:design|develop)|characteri[sz]ation|(?:product|test|yield|process) engineer|graduate (?:engineer|trainee|apprentice)|\\bget\\b|engineer(?:ing)? trainee|trainee engineer|new (?:college )?grad|\\bncg\\b|early career|entry[- ]level|\\bfresher|associate engineer|junior engineer|^(?:design |associate |junior )?engineer(?:,? ?(?:i|1|[a-z]+ [a-z]+))?$",
+
+  "skills": ["Physical design", "Floorplanning", "Power planning", "Placement", "CTS", "Routing", "STA", "Timing closure", "Synthesis", "Parasitic extraction", "ICC2", "Design Compiler", "PrimeTime", "StarRC", "Verilog", "RTL to GDSII", "DRC / LVS", "FinFET nodes", "C"],
+  "match_min_skills": 2,
+
+  "_jsearch_help": "Keep these broad: narrow queries return very few jobs. config/search.json decides how many run per day; extra ones take turns.",
+  "jsearch_queries": [
+    "physical design engineer jobs in Bangalore",
+    "VLSI engineer jobs in Bangalore",
+    "physical design engineer jobs in Hyderabad",
+    "VLSI engineer jobs in Hyderabad"
+  ]
 }

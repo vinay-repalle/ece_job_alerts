@@ -1,0 +1,26 @@
+{
+  "_note": "Shared by two people with the same target role (skills of both resumes merged). No names, emails or phone numbers here.",
+  "id": "wireless",
+  "label": "5G / Wireless",
+  "emoji": "📡",
+  "order": 2,
+  "graduated": "2026-05",
+  "background": "B.Tech ECE 2026, 5G research interns. 5G NR PHY (PDSCH / PDCCH in MATLAB 5G Toolbox), L1/L2/L3 procedures, OpenAirInterface NTN, simulated 5G standalone network (UE, gNB, core), embedded C on Arduino.",
+  "locations": ["Bangalore", "Hyderabad", "Chennai", "Pune"],
+  "remote_ok": true,
+  "company_lists": ["wireless", "semiconductor"],
+
+  "main_title": "radio frequency|\\b[56]g\\b|\\blte\\b|\\b5g[- ]?nr\\b|wireless|\\bwi-?fi\\b|\\bwlan\\b|bluetooth|\\bmodem\\b|\\bphy\\b(?! design)|physical layer|\\bl1\\b(?! support)|\\bl2\\b(?! support)|\\bl2\\s*/\\s*l3\\b|\\bl3\\b(?! support)|layer[- ]?[123]\\b|baseband|\\bo?-?ran\\b|\\bgnb\\b|\\benb\\b|\\bntn\\b|satcom|satellite communication|\\brrc\\b|\\bprotocol (?:stack|test|develop|engineer|software)|telecom|cellular|radio (?:software|engineer|access|system|develop|network)|\\brf\\b|\\bdsp\\b|signal processing|packet core|\\bcommunication systems?\\b|\\bisac\\b",
+  "other_title": "\\bemb_|\\bkernel\\b|\\bcan developer|field applications? engineer|routing protocol|embedded|firmware|device driver|\\bbsp\\b|\\brtos\\b|\\biot\\b|microcontroller|\\bfpga\\b|\\bvlsi\\b|\\bverification\\b|validation engineer|system (?:test|validation|integration)|integration (?:and|&) test|network (?:engineer|test|software|protocol)|networking|\\bnoc engineer|hardware (?:design |test |validation )?engineer|electronics (?:design )?engineer|\\bpcb\\b|\\bmatlab\\b|\\blinux (?:kernel|software|engineer|develop)|(?:c|c\\+\\+)(?:/c\\+\\+)? (?:software |developer|engineer)|systems? engineer|test engineer|graduate (?:engineer|trainee|apprentice)|\\bget\\b|engineer(?:ing)? trainee|trainee engineer|new (?:college )?grad|\\bncg\\b|early career|entry[- ]level|\\bfresher|associate engineer|junior engineer|^(?:associate |junior )?(?:r&d )?engineer(?:,? ?(?:i|1|[a-z]+ [a-z]+))?$",
+
+  "skills": ["5G NR", "LTE", "PHY / L1", "L2 / L3", "PDSCH / PDCCH", "MAC", "RLC / PDCP", "RRC", "OFDM", "MIMO", "Channel coding", "OpenAirInterface", "NTN", "5G core", "DSP", "Wireless", "MATLAB", "C", "C++", "Python", "Linux", "Embedded C", "Arduino", "Docker", "Packet capture"],
+  "match_min_skills": 3,
+
+  "_jsearch_help": "Keep these broad: narrow queries return very few jobs. config/search.json decides how many run per day; extra ones take turns.",
+  "jsearch_queries": [
+    "5G engineer jobs in Bangalore",
+    "embedded engineer jobs in Bangalore",
+    "wireless engineer jobs in Hyderabad",
+    "embedded engineer jobs in Hyderabad"
+  ]
+}

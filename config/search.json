@@ -1,0 +1,111 @@
+{
+  "_help": "Rules shared by every role. What each role looks for is in profiles/*.json. Patterns are case-insensitive regular expressions; '|' means OR.",
+
+  "max_age_days": 3,
+  "retention_days": 30,
+  "telegram_top_n": 8,
+  "email_top_n": 12,
+
+  "experience": {
+    "_help": "Freshers: drop jobs whose MINIMUM experience is above max_min_years. Jobs that don't mention experience are kept but rank lower.",
+    "max_min_years": 2,
+    "batch_year": 2026,
+    "fresher": "\\bfreshers?\\b|fresh (?:graduates?|engineering)|recent (?:college )?graduates?|new (?:college )?grad(?:uate)?s?\\b|\\bncg\\b|graduate (?:engineer(?:ing)? )?(?:trainee|apprentice)|\\bget\\b (?:20\\d\\d|program|role)|engineer(?:ing)? trainee|trainee engineer|entry[- ]level|early[- ]career|campus (?:hire|hiring|recruit)|no (?:prior )?experience (?:is )?(?:required|needed)"
+  },
+
+  "jsearch": {
+    "_help": "Free plan = 200 calls/month. Calls per day = queries_per_role_per_day x number of roles (2 x 2 = 4/day, about 120/month).",
+    "queries_per_role_per_day": 2,
+    "date_posted": "3days"
+  },
+
+  "title_exclude": "\\bsenior\\b|\\bsr\\b|\\blead\\b|\\bleader\\b|manager|\\bmgr\\b|\\bprincipal\\b|architect|director|\\bhead\\b|\\bstaff\\b|\\bvp\\b|president|\\bfellow\\b|\\b(?:iii|iv|v)\\b|engineer[ -]?[3-9]\\b|\\bexpert\\b|\\bspecialist\\b|\\bintern(?:ship)?s?\\b|co-?op\\b|working student|\\bexperienced\\b|\\bmid[- ]level\\b|\\bsupervisor\\b",
+
+  "title_not_ece": "software verification|compiler|infrastructure|\\bhpc\\b|\\bgenerative\\b|\\bsales\\b|marketing|\\bbpo\\b|\\bvoice\\b|telecall|customer (?:support|service|care|success)|recruit|\\bhr\\b|human resources|account(?:s|ant|ing)|financ|\\blegal\\b|counsel|teacher|faculty|\\btutor|\\btrainer\\b|\\btraining\\b|\\bcourse\\b|\\bcivil\\b|mechanical|electrical (?:maintenance|site)|\\bchemical\\b|\\bhvac\\b|facilit|construction|site engineer|procurement|supply chain|logistics|warehouse|machine learning|data (?:scien|analy|engineer)|\\bdevops\\b|cloud|full[- ]?stack|front[- ]?end (?:web|dev|engineer)|\\bui\\b|\\bux\\b|\\breact\\b|angular|\\bnode\\b|\\bjava\\b|\\.net\\b|\\bsap\\b|salesforce|\\bweb\\b|mobile app|android|\\bios\\b|database|\\bsite reliability\\b|\\bsre\\b|automation tester|manual test|software test|\\bqa\\b|pharma|biomedical|quality (?:control|inspector)|fiber technician|\\btechnician\\b|\\bdriver\\b(?! (?:develop|engineer|software))",
+
+  "ece_signals": "electrical (?:and|&|/) ?electronic|electrical engineering|characteri[sz]ation|\\bate\\b|\\bvlsi\\b|semiconductor|\\basic\\b|\\bsoc\\b|\\brtl\\b|verilog|\\buvm\\b|\\bfpga\\b|\\bpcb\\b|embedded|firmware|micro-?(?:controller|processor)|\\brtos\\b|\\bi2c\\b|\\bspi\\b|\\buart\\b|electronics|\\bece\\b|\\beee\\b|\\bwireless\\b|\\b5g\\b|\\blte\\b|\\brf\\b|\\bwi-?fi\\b|bluetooth|telecom|\\bmodem\\b|baseband|\\bdsp\\b|signal processing|physical design|\\bsta\\b|synthesis|\\bcadence\\b|\\bsynopsys\\b|primetime|innovus|\\btcl\\b|oscilloscope|logic analy[sz]er|schematic|\\bsilicon\\b|chip design|circuit|\\bpcie\\b|\\bddr\\b|device drivers?|linux kernel",
+  "ece_signals_needed": 2,
+
+  "locations": {
+    "_help": "In order of preference. rank 1 = first choice.",
+    "Bangalore": { "rank": 1, "pattern": "bangalore|bengaluru|karnataka|\\bkoramangala|whitefield|electronic city" },
+    "Hyderabad": { "rank": 1, "pattern": "hyderabad|secunderabad|telang[aā]na|hitec city|gachibowli|madhapur" },
+    "Chennai": { "rank": 2, "pattern": "chennai|tamil ?nadu|sriperumbudur" },
+    "Pune": { "rank": 2, "pattern": "\\bpune\\b|pimpri|hinjewadi" }
+  },
+  "india_pattern": "\\bindia\\b|\\bIND\\b",
+
+  "work_mode": {
+    "remote_short": "\\bremote\\b|work from home|work-from-home|\\bwfh\\b",
+    "remote_long": "fully remote|100% remote|remote[- ](?:first|role|position|job|opportunity|based|working)|work from home|work-from-home|\\bwfh\\b",
+    "hybrid": "\\bhybrid\\b(?! cloud| app| mobile| framework| automation| test| bond| memory| beamform| arq)",
+    "office": "work from office|\\bwfo\\b|on[- ]?site|in[- ]office|office[- ]based|days (?:from|in|at) (?:the )?office"
+  },
+
+  "shift_pattern": "rotational shifts?|rotating shifts?|night shifts?|24\\s*[x/*]\\s*7 (?:shift|support|rotation|noc|environment|basis)|\\b(?:us|uk) shifts?|graveyard",
+
+  "_money_help": "A job is hidden if any sentence asks for money or sells a placement course. Sentences that say the opposite ('we never charge a fee', 'beware of fraud') are ignored.",
+  "money_pattern": "(?:registration|training|course|processing|application|joining|interview|enrol?lment|admission|certification|consultancy|placement|onboarding|verification|kit|laptop|documentation) (?:fees?|charges?|deposit)|(?:security|caution|refundable|advance) (?:deposit|amount|fees?|payment)|refundable|fees? (?:is |are |will be )?(?:applicable|payable|refundable|structure|only)|(?:nominal|one[- ]time|minimal) (?:fees?|charges?|payment)|pay (?:only )?after (?:the )?(?:placement|job|you get|getting|selection|joining|offer)|pay(?:ment)? (?:of )?(?:rs\\.?|₹|inr) ?\\d|(?:rs\\.?|₹|inr) ?[\\d,]+ ?(?:/-)? ?(?:fees?|deposit|refundable|to be paid)|\\bfees? ?[:=-] ?(?:rs\\.?|₹|inr)|(?:one|1|first|two|2) months?['’]?s? salary (?:as|to|for|will be)|income shar(?:e|ing)|no[- ]cost emi|emi (?:option|available|facility)|candidates? (?:must|need to|has to|have to|should|will) pay\\b",
+  "placement_pattern": "(?:100 ?%|assured|guaranteed?|assisted) (?:placement|job)s?|placement (?:guarantee|assistance|assured|support|oriented|program)|job (?:guarantee|assurance|oriented (?:training|course))|training (?:cum|with|and|\\+|&) placement|(?:course|training) (?:duration|batch(?:es)?|starts?)|new batch(?:es)?|enrol?l now|demo class|pre[- ]placement training program",
+  "contact_pattern": "whatsapp (?:your|us|cv|resume)|(?:cv|resume) (?:on|to|via) whatsapp|(?:contact|join|apply) (?:us )?(?:on|via) telegram|direct joining|no interview",
+  "negation_pattern": "\\bnever\\b|\\bnot\\b|n['’]t\\b|\\bno\\b|\\bwithout\\b|beware|fraud|scam|\\bfake\\b|\\bzero\\b|free of (?:cost|charge)",
+  "training_company_pattern": "academy|\\binstitute\\b(?! of (?:science|technology))|training (?:cent|solution|institute)|ed-?tech|\\bskill(?:s|ed)?\\b ?(?:dzire|hub|lync|school)|maven silicon|vlsi ?guru|vlsi expert|vlsi first|chipedge|vector india|cranes varsity|kernel masters|emertxe|sandeepani|rv-?vlsi|takshila|sumedha|internshala|unstop|great learning|besant|learnbay|elite techno",
+  "training_job_pattern": "free training|paid training|training (?:will be|is) (?:provided|given)|(?:we|company) (?:will )?provides? (?:\\w+ ){0,3}training|stipend (?:during|while)|during (?:the )?training(?: period)?|training period|train (?:and|&) hire|hire[- ]train[- ]deploy",
+
+  "trusted_boards": ["LinkedIn", "Naukri", "Indeed", "Glassdoor", "Foundit", "Monster", "Instahyre", "Hirist", "Cutshort", "Wellfound", "iimjobs", "Shine", "TimesJobs", "Built In", "Apna"],
+
+  "skills": {
+    "Physical design": "physical design|physical implementation|\\bpnr\\b|place (?:and|&) route",
+    "Floorplanning": "floor ?plan",
+    "Power planning": "power (?:plan|grid)|\\bupf\\b|ir drop",
+    "Placement": "(?:cell |macro |std\\.? cell )?placement(?=,| and| &|/| optim|;|\\.)",
+    "CTS": "\\bcts\\b|clock tree",
+    "Routing": "(?:detail(?:ed)?|global|signal|clock) rout|place (?:and|&) route|, routing|routing congestion",
+    "STA": "\\bsta\\b|static timing",
+    "Timing closure": "timing (?:closure|convergence|analysis)|setup and hold",
+    "Synthesis": "(?:logic|rtl|physical)? ?synthesis",
+    "Parasitic extraction": "parasitic|\\brc extraction",
+    "ICC2": "\\bicc2?\\b|ic compiler|fusion compiler",
+    "Innovus": "innovus",
+    "Design Compiler": "design compiler|\\bgenus\\b",
+    "PrimeTime": "prime ?time|\\btempus\\b",
+    "StarRC": "star-?rc",
+    "DRC / LVS": "\\bdrc\\b|\\blvs\\b|calibre",
+    "RTL to GDSII": "gds(?:ii|2)?\\b|netlist",
+    "FinFET nodes": "finfet|\\b(?:2|3|4|5|7|10|14|16|28) ?nm\\b",
+    "Verilog": "verilog",
+    "UVM": "\\buvm\\b",
+    "TCL": "\\btcl\\b",
+    "Perl": "\\bperl\\b",
+    "5G NR": "\\b5g\\b|\\bnew radio\\b",
+    "LTE": "\\blte\\b|\\b4g\\b",
+    "PHY / L1": "\\bphy\\b|physical layer|\\bl1\\b|layer[- ]?1\\b",
+    "L2 / L3": "\\bl2\\b|\\bl3\\b|layer[- ]?[23]\\b",
+    "PDSCH / PDCCH": "pdsch|pdcch|pusch|prach",
+    "MAC": "(?-i:\\bMAC\\b)",
+    "RLC / PDCP": "\\brlc\\b|\\bpdcp\\b",
+    "RRC": "\\brrc\\b",
+    "OFDM": "\\bofdma?\\b",
+    "MIMO": "\\bmimo\\b|beamform",
+    "Channel coding": "channel coding|\\bldpc\\b|polar code|\\bfec\\b",
+    "OpenAirInterface": "openair|\\boai\\b|srsran",
+    "NTN": "\\bntn\\b|non[- ]terrestrial|satellite|satcom",
+    "5G core": "5g ?c(?:ore)?\\b|packet core|\\bamf\\b|\\bupf\\b(?= |,|/)(?=.{0,60}(?:amf|smf|core))",
+    "3GPP": "3gpp",
+    "O-RAN": "\\bo-?ran\\b",
+    "Wireless": "wireless|\\bwi-?fi\\b|\\bwlan\\b|bluetooth",
+    "RF": "\\brf\\b",
+    "DSP": "\\bdsp\\b|signal processing",
+    "MATLAB": "matlab|simulink",
+    "C": "(?<![\\w+#.-])(?-i:C)(?=\\s*(?:/|,|\\band\\b|&|programming|language|or\\b)\\s*)(?!\\s*&\\s*[A-Z] )",
+    "C++": "\\bc\\+\\+",
+    "Python": "python",
+    "Linux": "linux|unix",
+    "Embedded C": "embedded",
+    "RTOS": "\\brtos\\b",
+    "Arduino": "arduino|esp32|raspberry",
+    "FPGA": "\\bfpga\\b",
+    "Docker": "docker|container",
+    "Packet capture": "wireshark|packet capture|qxdm"
+  }
+}

@@ -12,7 +12,7 @@ Read `README.md` and `planning/PLAN.md` first. Then check `profiles/*.json` to s
    - Before any git operation, verify with `git config --local --list`. If the remote is not `github-personal`, stop and tell the user.
 2. **Never commit or push.** The user does all commits/pushes. After each change set, give a suggested commit message. Never add `Co-Authored-By` or any Claude/Anthropic mention or email to it: only the user should appear in GitHub contributors.
 3. **Fully separate from QA Job.** Different repo, secrets, Pages URL, schedule. Do not import from, symlink to, or modify `QA Job`. Copying code from it once is fine.
-4. **No personal data in the repo.** Friends' names, emails and phone numbers go only in `.env` / GitHub secrets, never in `profiles/*.json` (use ids like `pd`, `networking`, `third`).
+4. **No personal data in the repo.** Friends' names, emails and phone numbers go only in `.env` / GitHub secrets, never in `profiles/*.json` (use the ids `pd` and `wireless`).
 5. Keep all project files inside this folder only.
 6. When giving `.env` snippets in chat, put comments on their own lines (never inline).
 7. Bump `CACHE` in the service worker whenever PWA app files change.

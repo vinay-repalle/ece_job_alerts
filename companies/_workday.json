@@ -1,0 +1,10 @@
+{
+  "_help": "Workday sites block fast callers, so: a few companies per day in rotation, a long pause between calls (grows if Workday says 'busy'), a wait-and-retry when busy, a cap on job-detail pages, and a total time budget.",
+  "companies_per_day": 5,
+  "max_age_days": 7,
+  "pages": 2,
+  "pause_seconds": 6,
+  "cooldown_seconds": 45,
+  "budget_seconds": 420,
+  "max_detail_pages": 25
+}

@@ -10,3 +10,13 @@ venv/
 # Editor / OS
 .vscode/
 .DS_Store
+
+# Resumes and other personal files - never commit
+*.pdf
+*.doc
+*.docx
+resumes/
+
+# Website build
+node_modules/
+dist/
