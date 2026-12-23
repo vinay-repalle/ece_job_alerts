@@ -45,13 +45,15 @@ function Companies({ filters, counts, onChange }) {
   );
 }
 
-export default function Filters({ filters, counts, onChange }) {
+export default function Filters({ filters, counts, onChange, roleLabel, onHelp }) {
   const flag = (key, label) => (
     <label><input type="checkbox" checked={filters[key]} onChange={(e) => onChange({ [key]: e.target.checked })} /><span>{label}</span></label>
   );
   return (
     <div className="filters">
-      <Group title="Job type"><Segments name="tier" value={filters.tier} counts={counts.tier} onChange={onChange} /></Group>
+      <Group title="Job type"><Segments name="tier" value={filters.tier} counts={counts.tier} onChange={onChange} />
+        <p className="hint"><b>Exact role</b>: {roleLabel} jobs. <b>Related ECE</b>: other jobs ECE freshers can apply for. <button className="link" onClick={onHelp}>What the labels mean</button></p>
+      </Group>
       <Group title="Experience"><Segments name="exp" value={filters.exp} counts={counts.exp} onChange={onChange} /></Group>
       <Group title="City"><Checks name="cities" values={filters.cities} options={CITIES} counts={counts.cities} onChange={onChange} /></Group>
       <Group title="Company"><Companies filters={filters} counts={counts.companies} onChange={onChange} /></Group>

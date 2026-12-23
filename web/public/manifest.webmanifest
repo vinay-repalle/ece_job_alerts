@@ -2,7 +2,7 @@
   "name": "ECE Jobs",
   "short_name": "ECE Jobs",
   "description": "Daily fresher openings in Physical Design and 5G / wireless.",
-  "id": "./",
+  "id": "/ece_job_alerts/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

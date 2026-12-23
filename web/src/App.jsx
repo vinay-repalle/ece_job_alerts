@@ -1,8 +1,9 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { downloadBackup, mergeProfile, mergeTracker } from './backup.js';
 import Filters from './components/Filters.jsx';
+import Help from './components/Help.jsx';
 import Icon from './components/Icon.jsx';
-import InstallHint from './components/InstallHint.jsx';
+import InstallSteps from './components/InstallSteps.jsx';
 import JobDetail from './components/JobDetail.jsx';
 import JobRow from './components/JobRow.jsx';
 import MyDetails from './components/MyDetails.jsx';
@@ -10,6 +11,7 @@ import Sheet from './components/Sheet.jsx';
 import {
   DEFAULT_FILTERS, activeFilters, countOptions, expLabel, isApplied, isDue, matchesText, passes, plural, safeUrl, sections, shortDate,
 } from './jobs.js';
+import { useInstall } from './install.js';
 import { useStored } from './storage.js';
 
 const TABS = [['jobs', 'Jobs'], ['saved', 'Saved'], ['applied', 'Applied'], ['details', 'My details']];
@@ -94,6 +96,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onBack);
   }, []);
 
+  const install = useInstall({ toast, showSteps: () => open({ type: 'install' }) });
+
   /* ---------- saved / applied ---------- */
   const change = (id, next) => setTracker((t) => {
     const copy = { ...t };
@@ -166,8 +170,8 @@ export default function App() {
   const roleCount = (id) => jobs.filter((j) => (id === 'all' || j.roles?.[id]) && tracker[j.id]?.status !== 'hidden').length;
   const goTo = (id) => { setTab(id); setQuery(''); window.scrollTo({ top: 0 }); };
 
-  const row = (job) => (
-    <JobRow key={job.id} job={job} role={role} roleName={roleName} entry={tracker[job.id]}
+  const row = (job, grouped = false) => (
+    <JobRow key={job.id} job={job} grouped={grouped} role={role} roleName={roleName} entry={tracker[job.id]}
       onOpen={() => open({ type: 'job', job })} onToggleSave={actions.toggleSave} onApply={actions.apply} />
   );
   const updated = data?.updated_at
@@ -181,12 +185,12 @@ export default function App() {
         enterKeyHint="search" onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
     </label>
   );
-  const filterPanel = <Filters filters={f} counts={counts} onChange={update} />;
+  const filterPanel = <Filters filters={f} counts={counts} onChange={update} roleLabel={role === 'all' ? roles.map((r) => r.label).join(' and ') : roleName(role)} onHelp={() => open({ type: 'help' })} />;
 
   let page;
   if (tab === 'details') {
     page = (
-      <MyDetails profile={profile} setProfile={setProfile} toast={toast}
+      <MyDetails profile={profile} setProfile={setProfile} toast={toast} install={install} onSteps={() => open({ type: 'install' })}
         onCopy={async (text) => { const ok = await copyText(text); if (!ok) toast('Couldn’t copy. Long-press the text instead.'); return ok; }}
         onBackup={() => downloadBackup(tracker, profile)}
         onRestore={async (e) => {
@@ -239,7 +243,12 @@ export default function App() {
           {sections(visible, f).map((s) => (
             <section key={s.id}>
               {s.title && <h2 className="day">{s.title}<span className="n">{s.jobs.length}</span></h2>}
-              <ul className="jobs">{s.jobs.map(row)}</ul>
+              {s.main ? (
+                <>
+                  <JobGroup title={role === 'all' ? 'Exact role jobs' : `${roleName(role)} jobs`} text="The job matches the role. Apply to these first." jobs={s.main} row={row} />
+                  <JobGroup title="Related ECE jobs" text="Other jobs ECE freshers can apply for." jobs={s.other} row={row} />
+                </>
+              ) : <ul className="jobs">{s.jobs.map((j) => row(j))}</ul>}
             </section>
           ))}
         </div>
@@ -256,7 +265,7 @@ export default function App() {
           ? <Empty title="Nothing saved yet" text="Tap the bookmark on a job to keep it here." />
           : <Empty title="No applications yet" text="Open a job and tap “Mark applied” after you apply." />)}
         {all.length > 0 && !list.length && <Empty title="No jobs match" text="Change your search." />}
-        <ul className="jobs">{list.map(row)}</ul>
+        <ul className="jobs">{list.map((j) => row(j))}</ul>
       </div>
     );
   }
@@ -278,10 +287,20 @@ export default function App() {
               </button>
             ))}
           </nav>
+          {install.button && <button className="btn small" onClick={install.install}><Icon name="install" size={16} />Install</button>}
           <button className={`icon-btn${busy ? ' spin' : ''}`} onClick={refresh} disabled={busy} aria-label="Check for new jobs" title="Check for new jobs"><Icon name="refresh" /></button>
         </div>
       </header>
-      <main><InstallHint />{page}</main>
+      <main>
+        {install.banner && (
+          <div className="install">
+            <p><strong>Get the app.</strong> Opens from your phone like any other app.</p>
+            <button className="btn small" onClick={install.install}>Install</button>
+            <button className="icon-btn" onClick={() => { install.closeBanner(); toast('You can install later from the Install button at the top.'); }} aria-label="Not now"><Icon name="close" size={18} /></button>
+          </div>
+        )}
+        {page}
+      </main>
 
       {overlay?.type === 'filters' && (
         <Sheet title="Filters" onClose={close} toast={toastBox}
@@ -293,8 +312,21 @@ export default function App() {
       {overlay?.type === 'job' && (
         <JobDetail key={overlay.job.id} job={overlay.job} role={role} roleName={roleName} roleSkills={roleSkills} entry={tracker[overlay.job.id]} actions={actions} onClose={close} toast={toastBox} />
       )}
+      {overlay?.type === 'help' && <Help roles={roles} onClose={close} toast={toastBox} />}
+      {overlay?.type === 'install' && <InstallSteps onClose={close} toast={toastBox} />}
       {!overlay && toastBox}
     </>
+  );
+}
+
+function JobGroup({ title, text, jobs, row }) {
+  if (!jobs.length) return null;
+  return (
+    <div className="job-group">
+      <h3>{title}<span className="n">{jobs.length}</span></h3>
+      <p className="muted small">{text}</p>
+      <ul className="jobs">{jobs.map((j) => row(j, true))}</ul>
+    </div>
   );
 }
 

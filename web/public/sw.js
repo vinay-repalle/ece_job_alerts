@@ -3,7 +3,7 @@
 // Bump the version whenever the app changes, so old files are cleaned up on phones.
 // This site shares its address with other apps, so only ever touch our own caches.
 const PREFIX = 'ece-jobs-';
-const CACHE = `${PREFIX}v2`;
+const CACHE = `${PREFIX}v3`;
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'data/jobs.json'];
 
 self.addEventListener('install', (event) => {

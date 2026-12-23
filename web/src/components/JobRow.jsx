@@ -1,13 +1,13 @@
 import { APPLIED, ago, expLabel, isApplied, isDue, roleInfo, safeUrl } from '../jobs.js';
 import Icon from './Icon.jsx';
 
-export function Labels({ job, role, roleName, all = false }) {
+export function Labels({ job, role, roleName, all = false, grouped = false }) {
   const info = roleInfo(job, role);
   return (
     <>
       {info.match && <span className="label good">Good match</span>}
       {(all || role === 'all') && info.tier === 'main' && <span className="label">{roleName(info.id)}</span>}
-      {info.tier !== 'main' && <span className="label">Other ECE</span>}
+      {info.tier !== 'main' && !grouped && <span className="label">Related ECE</span>}
       {job.trust === 'verify' && <span className="label warn">Verify first</span>}
       {job.training && <span className="label">Training + job</span>}
       {job.shift && <span className="label warn">Night shifts</span>}
@@ -15,7 +15,7 @@ export function Labels({ job, role, roleName, all = false }) {
   );
 }
 
-export default function JobRow({ job, role, roleName, entry, onOpen, onToggleSave, onApply }) {
+export default function JobRow({ job, role, roleName, entry, onOpen, onToggleSave, onApply, grouped }) {
   const saved = entry?.status === 'saved';
   return (
     <li className="job">
@@ -26,7 +26,7 @@ export default function JobRow({ job, role, roleName, entry, onOpen, onToggleSav
         <p className="labels">
           {isApplied(entry?.status) && <span className="label good">{APPLIED[entry.status]}</span>}
           {isDue(entry) && <span className="label warn">Follow up</span>}
-          <Labels job={job} role={role} roleName={roleName} />
+          <Labels job={job} role={role} roleName={roleName} grouped={grouped} />
         </p>
         {entry?.note && <p className="job-note">{entry.note}</p>}
       </div>

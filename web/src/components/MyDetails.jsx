@@ -41,7 +41,7 @@ function Field({ id, label, onLabel, placeholder, multi, value, onChange, onCopy
   );
 }
 
-export default function MyDetails({ profile, setProfile, onCopy, onBackup, onRestore, toast }) {
+export default function MyDetails({ profile, setProfile, onCopy, onBackup, onRestore, toast, install, onSteps }) {
   const values = profile.values || {};
   const custom = profile.custom || [];
   const update = (patch) => setProfile((p) => ({ ...p, ...patch(p), saved_at: Date.now() }));
@@ -66,6 +66,17 @@ export default function MyDetails({ profile, setProfile, onCopy, onBackup, onRes
         ))}
       </div>
       <button className="btn" onClick={add}>Add your own question</button>
+
+      {!install.inApp && (
+        <>
+          <h2>Install the app</h2>
+          <p className="muted">{install.installed ? 'ECE Jobs is installed on this device. Open it from your list of apps.' : 'Add ECE Jobs to your phone and open it like any other app.'}</p>
+          <div className="row">
+            {!install.installed && <button className="btn primary" onClick={install.install}>Install</button>}
+            <button className="btn" onClick={onSteps}>{install.installed ? 'I can’t find it' : 'Show me the steps'}</button>
+          </div>
+        </>
+      )}
 
       <h2>Backup</h2>
       <p className="muted">Saved jobs, notes and details are only on this device. Keep a backup before you change phones.</p>

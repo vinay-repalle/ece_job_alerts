@@ -4,7 +4,7 @@ Every morning (scheduled for 6:17 AM IST, though GitHub can start it late) this 
 
 1. Collects openings from company career pages, plus LinkedIn / Naukri / Indeed postings through JSearch.
 2. Keeps **fresher jobs (0–2 years)** in **Bangalore and Hyderabad** first, then Chennai and Pune.
-3. Sorts them for two roles: **Physical Design** and **5G / Wireless**. The main role ranks first; other ECE jobs (GET, embedded, verification, test) rank lower.
+3. Sorts them for two roles: **Physical Design** and **5G / Wireless**. **Exact role** jobs come first. **Related ECE** jobs (GET, embedded, verification, test) come after.
 4. Hides anything that asks for money: fees, deposits, pay-after-placement and placement courses.
 5. Updates the website (an installable phone app) and sends one Telegram message with a section per role.
 
@@ -12,7 +12,9 @@ Every morning (scheduled for 6:17 AM IST, though GitHub can start it late) this 
 
 | Label | Meaning |
 |---|---|
-| ★ Good match | Main role, asks for 1 year or less, uses several of the resume skills |
+| Exact role | The job itself is Physical Design or 5G / wireless work |
+| Related ECE | Another job that ECE freshers can apply for |
+| ★ Good match | Exact role, asks for 1 year or less, uses several of the resume skills |
 | ✓ Company site | Straight from the company's own career page |
 | ✓ Trusted | A company on our trusted list, found through a job board |
 | ⚠ Verify first | Not on the trusted list: check the company before applying |

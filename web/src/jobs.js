@@ -8,7 +8,7 @@ export const isApplied = (status) => status in APPLIED;
 export const FOLLOW_UP_DAYS = 7;
 
 export const CHOICES = {
-  tier: [['any', 'All'], ['main', 'Main role'], ['other', 'Other ECE']],
+  tier: [['any', 'All'], ['main', 'Exact role'], ['other', 'Related ECE']],
   exp: [['any', 'Any'], ['fresher', 'Freshers'], ['1', 'Up to 1 year'], ['unstated', 'Not stated']],
   added: [['any', 'Any time'], ['1', 'Latest'], ['3', '3 days'], ['7', '7 days']],
   source: [['any', 'All'], ['company', 'Company site'], ['trusted', 'Trusted only']],
@@ -119,15 +119,17 @@ export function activeFilters(f) {
   return out;
 }
 
-/** Sections for the list. Best: by day found, main role first. Newest: by the date the company posted it. */
+/** Sections for the list. Best: by day found, exact-role jobs first, then related ECE jobs. Newest: by the date the company posted it. */
 export function sections(jobs, f) {
   if (f.sort === 'newest') {
     return [{ id: 'newest', title: '', jobs: [...jobs].sort((a, b) => (b.posted_at || '').localeCompare(a.posted_at || '')) }];
   }
   const days = Map.groupBy ? Map.groupBy(jobs, (j) => j.first_seen) : jobs.reduce((m, j) => m.set(j.first_seen, [...(m.get(j.first_seen) || []), j]), new Map());
-  return [...days].sort(([a], [b]) => b.localeCompare(a)).map(([day, list]) => ({
-    id: day, title: dayName(day), jobs: list.sort((a, b) => roleInfo(b, f.role).score - roleInfo(a, f.role).score),
-  }));
+  return [...days].sort(([a], [b]) => b.localeCompare(a)).map(([day, list]) => {
+    list.sort((a, b) => roleInfo(b, f.role).score - roleInfo(a, f.role).score);
+    const tier = (t) => list.filter((j) => roleInfo(j, f.role).tier === t);
+    return { id: day, title: dayName(day), jobs: list, main: tier('main'), other: tier('other') };
+  });
 }
 
 export const lastContact = (t) => Math.max(t.applied_at || 0, t.followed_up_at || 0);

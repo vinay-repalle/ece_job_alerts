@@ -1,7 +1,7 @@
 // Everything personal (saved jobs, notes, details) stays in this browser.
 import { useCallback, useState } from 'react';
 
-const KEYS = { filters: 'eja.filters.v2', tracker: 'eja.tracker.v1', profile: 'eja.profile.v1', install: 'eja.install.dismissed.v1' };
+const KEYS = { filters: 'eja.filters.v2', tracker: 'eja.tracker.v1', profile: 'eja.profile.v1', install: 'eja.install.dismissed.v1', installed: 'eja.installed.v1' };
 
 export function read(name, fallback) {
   try {

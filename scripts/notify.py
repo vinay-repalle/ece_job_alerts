@@ -101,7 +101,8 @@ def _telegram_section(role: dict, jobs: list[dict], n: int) -> str:
     for i, j in enumerate(shown, 1):
         if j["roles"][role["id"]]["tier"] != "main" and not other_started:
             other_started = True
-            lines.append("<i>Other ECE jobs</i>" if main else "<i>No main-role jobs today. Other ECE jobs:</i>")
+            lines.append("<i>Related ECE jobs (other jobs ECE freshers can apply for)</i>" if main else
+                         f"<i>No {esc(role['label'])} jobs today. Related ECE jobs you can apply for:</i>")
         lines.append(_telegram_job(i, j, role["id"]))
     left = total(jobs) - total(shown)
     if left > 0:
@@ -164,7 +165,7 @@ def _email_card(j: dict, role: dict) -> str:
     info = j["roles"][role["id"]]
     tags = [_tag("★ Good match", "#ffffff", C["good"])] if info["match"] else []
     tags.append(_tag("✓ Company site", C["good"], C["good_soft"]) if j["trust"] == "company" else _tag(j["source"], C["muted"], C["chip"]))
-    tags.append(_tag(role["label"] if info["tier"] == "main" else "Other ECE", C["muted"], C["chip"]))
+    tags.append(_tag(role["label"] if info["tier"] == "main" else "Related ECE", C["muted"], C["chip"]))
     tags += [_tag(f, C["warn"], C["warn_soft"]) for f in flags(j)]
     more = f" (+{plural(j['more'], 'similar opening')})" if j["more"] else ""
     url = esc(j["apply_url"])
