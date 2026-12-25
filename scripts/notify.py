@@ -74,7 +74,7 @@ def meta_line(job: dict) -> str:
 
 
 def flags(job: dict) -> list[str]:
-    return [text for on, text in ((job["trust"] == "verify", "⚠️ verify first"), (job.get("training"), "🎓 training + job"),
+    return [text for on, text in ((job["trust"] == "verify", "⚠️ verify first"), (job.get("bond"), "📝 bond"), (job.get("training"), "🎓 training + job"),
                                   (job.get("shift"), "🌙 shifts")) if on]
 
 

@@ -268,7 +268,7 @@ def main() -> int:
     found = dedupe(kept)
 
     previous = load_json(JOBS_FILE, {})
-    history = {j["id"]: j for j in previous.get("jobs", [])}
+    history = {j["id"]: j for j in previous.get("jobs", []) if rules.recheck(j)}
     today = today_ist()
     merge_history(history, found, today)
     new_ids = [j["id"] for j in history.values() if j["first_seen"] == today]   # a second run today keeps the first one's jobs

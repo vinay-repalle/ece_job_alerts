@@ -71,6 +71,8 @@ class Rules:
         self.contact = _rx(cfg["contact_pattern"])
         self.negation = _rx(cfg["negation_pattern"])
         self.training_company = _rx(cfg["training_company_pattern"])
+        self.training_about = _rx(cfg["training_about_pattern"])
+        self.bond = _rx(cfg["bond_pattern"])
         self.training_job = _rx(cfg["training_job_pattern"])
         self.boards = [b.lower() for b in cfg["trusted_boards"]]
         self.skills = {name: _rx(p) for name, p in cfg["skills"].items()}
@@ -192,9 +194,26 @@ class Rules:
         return bool(years) and self.batch_year not in years and max(years) >= self.batch_year - 2
 
     # ------------------------------------------------------------ safety
+    def has_bond(self, text: str) -> bool:
+        """The post asks you to stay for a fixed time. "No bond" doesn't count."""
+        text = _DASHES.sub("-", text or "")
+        return any(self.bond.search(s or "") and not self.negation.search(self.bond.sub(" ", s)) for s in _SENTENCE.split(text))
+
+    def is_training_institute(self, job: RawJob) -> bool:
+        """A course seller posting as an employer: known by its name, or by how it describes itself."""
+        return bool(self.training_company.search(job.company or "")
+                    or (not self.is_trusted_company(job.company) and self.training_about.search(job.description or "")))
+
+    def recheck(self, rec: dict) -> bool:
+        """Applies today's safety rules to a job saved on an earlier day (only its short text is kept). False = remove it."""
+        job = RawJob(title=rec["title"], company=rec["company"], location=rec["location"], url=rec["apply_url"],
+                     source=rec["source"], posted_at=None, description=rec["snippet"])
+        rec["bond"] = bool(rec.get("bond")) or self.has_bond(f"{job.title}\n{job.description}")
+        return not self.asks_money(job, official=rec["trust"] == "company")
+
     def asks_money(self, job: RawJob, official: bool) -> bool:
         """Any fee, deposit, pay-after-placement or placement course. Anti-fraud notices don't count."""
-        if not official and self.training_company.search(job.company or ""):
+        if not official and self.is_training_institute(job):
             return True
         patterns = [self.money] if official else [self.money, self.placement, self.contact]
         for sentence in _SENTENCE.split(f"{job.title}\n{job.description}"):
@@ -296,6 +315,7 @@ class Rules:
             "apply_url": links[0]["url"],
             "links": links[:5],
             "shift": shift,
+            "bond": self.has_bond(text),
             "training": bool(self.training_job.search(text)),
             "salary": job.salary or "",
             "skills": skills[:9],

@@ -9,6 +9,7 @@ export function Labels({ job, role, roleName, all = false, grouped = false }) {
       {(all || role === 'all') && info.tier === 'main' && <span className="label">{roleName(info.id)}</span>}
       {info.tier !== 'main' && !grouped && <span className="label">Related ECE</span>}
       {job.trust === 'verify' && <span className="label warn">Verify first</span>}
+      {job.bond && <span className="label warn">Bond</span>}
       {job.training && <span className="label">Training + job</span>}
       {job.shift && <span className="label warn">Night shifts</span>}
     </>

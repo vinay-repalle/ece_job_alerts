@@ -100,6 +100,28 @@ class Money(unittest.TestCase):
                   "Paid training for 3 months, then full-time job.", "Design for coffee machines", "Free training provided with a confirmed job"):
             self.assertFalse(self.hidden(t), t)
 
+    def test_training_institutes_are_hidden(self):
+        for company, text in (("vlsimonks design pvt ltd.", ECE), ("New Co", "New Co is a leading VLSI training institute."),
+                              ("New Co", "Committed to supporting education for students interested in VLSI."), ("New Co", "We have trained 5,000+ students.")):
+            self.assertTrue(self.hidden(text, company), text)
+        for text in ("We are not a training institute.", "We provide free training to freshers, then a full-time job.", "Visit our training center."):
+            self.assertFalse(self.hidden(text), text)
+        self.assertFalse(self.hidden("Education for students is one of our markets.", "Qualcomm"))
+
+    def test_bond(self):
+        for t in ("Salary : Rs.15,000 to 22,000, Bond : 2 - Years", "2 years bond", "Service bond applicable", "Must sign a 2-year bond",
+                  "Two year service agreement", "18 months service commitment", "Bond of 1.5 years"):
+            self.assertTrue(RULES.has_bond(t), t)
+        for t in ("No bond", "There is no service bond.", "Experience with wire bond and bond pads", "3 years wire bond experience",
+                  "2 years bond pad design", "Service level agreement", "Bond wire of 25 um"):
+            self.assertFalse(RULES.has_bond(t), t)
+
+    def test_saved_jobs_are_rechecked(self):
+        kept, _ = run(job("VLSI Engineer", ECE + "Bond : 2 - Years", "New Chip Co"))
+        old = {k: v for k, v in kept[0].items() if k != "bond"}
+        self.assertTrue(RULES.recheck(old) and old["bond"])
+        self.assertFalse(RULES.recheck({**old, "company": "VLSIMONKS"}))
+
     def test_training_job_is_marked(self):
         kept, _ = run(job("VLSI Fresher Engineer", ECE + "Freshers. Free training and a confirmed job offer.", "New Chip Co"))
         self.assertTrue(kept[0]["training"])

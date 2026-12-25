@@ -18,6 +18,7 @@ Every morning (scheduled for 6:17 AM IST, though GitHub can start it late) this 
 | ✓ Company site | Straight from the company's own career page |
 | ✓ Trusted | A company on our trusted list, found through a job board |
 | ⚠ Verify first | Not on the trusted list: check the company before applying |
+| 📝 Bond | You must agree to stay for a fixed time: ask the details before signing |
 | 🎓 Training + job | The post mentions free or paid training with the job |
 
 ## Files
